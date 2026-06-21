@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>璀璨蘭嶼 Pongso no Tao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #3a7d44;
+      --color-primary-light: #56a363;
+      --color-primary-dark: #2a5c32;
+      --color-sand: #c4a882;
+      --color-sand-light: #e8d9c5;
+      --color-ocean: #2a7fa8;
+      --color-ocean-light: #4da3cc;
+      --color-bg: #faf7f2;
+      --color-bg-dark: #1a1a18;
+      --color-text: #2c2c2a;
+      --color-text-muted: #6b6b60;
+      --color-white: #ffffff;
+      --font-main: 'Noto Sans TC', sans-serif;
+      --radius: 8px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-main); background: var(--color-bg); color: var(--color-text); line-height: 1.7; font-size: 16px; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,247,242,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-sand-light);
+      padding: 0 2rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--color-primary-dark); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.9rem; color: var(--color-text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--color-primary); }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-ocean) 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden;
+    }
+    .hero-content { position: relative; max-width: 720px; }
+    .hero-tag {
+      display: inline-block; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+      padding: 0.3rem 1rem; font-size: 0.85rem; margin-bottom: 1.5rem; letter-spacing: 0.05em;
+    }
+    .hero h1 { font-size: clamp(2.2rem,6vw,4rem); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 0.5rem; }
+    .hero h1 .subtitle-en { display: block; font-size: 0.5em; font-weight: 300; letter-spacing: 0.15em; opacity: 0.85; margin-top: 0.3em; }
+    .hero-desc { font-size: 1.15rem; color: rgba(255,255,255,0.85); margin: 1.5rem auto 2.5rem; max-width: 540px; }
+    .btn-primary {
+      display: inline-block; background: white; color: var(--color-primary-dark);
+      padding: 0.9rem 2.2rem; border-radius: 50px; font-weight: 700; font-size: 1rem;
+      transition: all 0.25s; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); font-weight: 700; margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(1.6rem,3.5vw,2.4rem); font-weight: 700; color: var(--color-text); line-height: 1.3; margin-bottom: 1rem; }
+    .section-desc { font-size: 1.05rem; color: var(--color-text-muted); max-width: 600px; line-height: 1.8; }
+
+    .mission { background: var(--color-white); }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .mission-visual {
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-ocean));
+      border-radius: var(--radius); height: 340px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 4rem;
+    }
+    .mission-text p { color: var(--color-text-muted); margin-bottom: 1rem; line-height: 1.9; }
+    .mission-highlight {
+      border-left: 4px solid var(--color-primary); padding: 1rem 1.2rem;
+      background: var(--color-bg); border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 1.5rem; font-weight: 500; color: var(--color-primary-dark);
+    }
+
+    .results { background: var(--color-bg); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .stat-card {
+      background: white; border-radius: var(--radius); padding: 2rem; text-align: center;
+      box-shadow: var(--shadow); border-top: 4px solid var(--color-primary); transition: transform 0.25s;
+    }
+    .stat-card:nth-child(2) { border-top-color: var(--color-ocean); }
+    .stat-card:nth-child(3) { border-top-color: var(--color-sand); }
+    .stat-card:hover { transform: translateY(-4px); }
+    .stat-number { font-size: 3rem; font-weight: 700; color: var(--color-primary); line-height: 1; margin-bottom: 0.5rem; }
+    .stat-card:nth-child(2) .stat-number { color: var(--color-ocean); }
+    .stat-card:nth-child(3) .stat-number { color: var(--color-sand); }
+    .stat-label { font-size: 0.95rem; color: var(--color-text-muted); font-weight: 500; }
+
+    .timeline { background: white; }
+    .phases { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; position: relative; }
+    .phases::before {
+      content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(to right, var(--color-primary), var(--color-ocean)); z-index: 0;
+    }
+    .phase-card { background: var(--color-bg); border-radius: var(--radius); padding: 1.5rem; text-align: center; position: relative; z-index: 1; }
+    .phase-dot {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--color-primary); color: white;
+      font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem; box-shadow: 0 0 0 4px white, 0 0 0 6px var(--color-primary-light);
+    }
+    .phase-card:nth-child(2) .phase-dot { background: var(--color-ocean); box-shadow: 0 0 0 4px white, 0 0 0 6px var(--color-ocean-light); }
+    .phase-card:nth-child(3) .phase-dot { background: var(--color-sand); box-shadow: 0 0 0 4px white, 0 0 0 6px var(--color-sand-light); }
+    .phase-card:nth-child(4) .phase-dot { background: var(--color-primary-dark); box-shadow: 0 0 0 4px white, 0 0 0 6px var(--color-primary); }
+    .phase-date { font-size: 0.78rem; color: var(--color-primary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .phase-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .phase-desc { font-size: 0.82rem; color: var(--color-text-muted); }
+
+    .gallery { background: var(--color-bg); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 3rem; }
+    .gallery-item {
+      aspect-ratio: 4/3; background: var(--color-sand-light); border-radius: var(--radius);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--color-text-muted); font-size: 0.85rem; text-align: center; gap: 0.5rem;
+      transition: transform 0.25s; cursor: pointer;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-icon { font-size: 2rem; opacity: 0.4; }
+    .gallery-label { font-weight: 500; }
+
+    .cta { background: linear-gradient(135deg, var(--color-primary-dark), var(--color-ocean)); text-align: center; color: white; }
+    .cta h2 { font-size: clamp(1.6rem,3vw,2.4rem); font-weight: 700; margin-bottom: 1rem; }
+    .cta p { opacity: 0.85; max-width: 520px; margin: 0 auto 2rem; line-height: 1.8; }
+    .btn-outline { display: inline-block; border: 2px solid white; color: white; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: all 0.25s; margin: 0.4rem; }
+    .btn-outline:hover { background: white; color: var(--color-primary-dark); }
+    .btn-filled { display: inline-block; background: white; color: var(--color-primary-dark); padding: 0.8rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: all 0.25s; margin: 0.4rem; }
+    .btn-filled:hover { background: var(--color-sand-light); }
+
+    footer { background: var(--color-bg-dark); color: rgba(255,255,255,0.6); padding: 3rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+    .footer-brand h3 { color: white; font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.8; }
+    .footer-col h4 { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    @media (max-width: 900px) {
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-visual { height: 200px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .phases { grid-template-columns: 1fr 1fr; }
+      .phases::before { display: none; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.2rem; }
+      .phases { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">璀璨蘭嶼</div>
+    <ul class="nav-links">
+      <li><a href="#mission">使命</a></li>
+      <li><a href="#results">成果</a></li>
+      <li><a href="#timeline">時程</a></li>
+      <li><a href="#gallery">圖片廊</a></li>
+      <li><a href="#cta">參與</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">生態保育 × 文化保存</div>
+      <h1>
+        璀璨蘭嶼
+        <span class="subtitle-en">Pongso no Tao</span>
+      </h1>
+      <p class="hero-desc">結合生物多樣性典藏與達悟族文化保存，<br>記錄這片島嶼的生命記憶。</p>
+      <a href="#mission" class="btn-primary">探索專案</a>
+    </div>
+  </section>
+
+  <section class="mission" id="mission">
+    <div class="container">
+      <div class="mission-grid fade-in">
+        <div class="mission-visual">🌿🌊</div>
+        <div class="mission-text">
+          <div class="section-label">專案使命</div>
+          <h2 class="section-title">生態與文化的<br>共同守護</h2>
+          <p>蘭嶼（Pongso no Tao，人之島）是台灣東南方的火山島，是達悟族世代居住的家園，也是台灣生物多樣性的寶庫。本專案系統性地典藏島上的動植物影像記錄，同時保存達悟族對這片土地的傳統知識與文化記憶。</p>
+          <p>透過科學典藏與原住民文化保存的結合，我們希望為未來的研究者、教育者與部落族人留下一份可信賴的島嶼生命紀錄。</p>
+          <div class="mission-highlight">與國立自然科學博物館文教基金會合作，整合田野調查與數位典藏技術。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-label">田野成果</div>
+        <h2 class="section-title">用數字說話</h2>
+        <p class="section-desc">截至 2026 年 6 月，田野調查累計的核心資料</p>
+      </div>
+      <div class="stats-grid fade-in">
+        <div class="stat-card">
+          <div class="stat-number">547</div>
+          <div class="stat-label">📷 影像紀錄張數</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">20</div>
+          <div class="stat-label">📍 田野調查地點</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6</div>
+          <div class="stat-label">🏘️ 合作部落數</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="timeline">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-label">專案時程</div>
+        <h2 class="section-title">四階段執行計畫</h2>
+        <p class="section-desc">2026 年 5 月至 8 月，系統性推進田野典藏工作</p>
+      </div>
+      <div class="phases fade-in">
+        <div class="phase-card">
+          <div class="phase-dot">01</div>
+          <div class="phase-date">2026 / 05</div>
+          <div class="phase-name">田野前置規劃</div>
+          <div class="phase-desc">確認調查路線、聯繫部落協作者、準備典藏設備</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-dot">02</div>
+          <div class="phase-date">2026 / 06</div>
+          <div class="phase-name">實地田野調查</div>
+          <div class="phase-desc">前往六大部落進行影像記錄與口述文化採集</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-dot">03</div>
+          <div class="phase-date">2026 / 07</div>
+          <div class="phase-name">數位典藏整理</div>
+          <div class="phase-desc">影像分類、物種鑑定、文化知識資料庫建置</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-dot">04</div>
+          <div class="phase-date">2026 / 08</div>
+          <div class="phase-name">成果發表與回饋</div>
+          <div class="phase-desc">典藏資料返還部落、線上展覽發布、報告出版</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-label">田野影像</div>
+        <h2 class="section-title">蘭嶼的生命樣貌</h2>
+        <p class="section-desc">田野調查影像紀錄——請替換成你的實拍照片</p>
+      </div>
+      <div class="gallery-grid fade-in">
+        <div class="gallery-item"><div class="gallery-icon">🌿</div><div class="gallery-label">植物生態</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+        <div class="gallery-item"><div class="gallery-icon">🐦</div><div class="gallery-label">鳥類記錄</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+        <div class="gallery-item"><div class="gallery-icon">🌊</div><div class="gallery-label">海岸景觀</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+        <div class="gallery-item"><div class="gallery-icon">🏘️</div><div class="gallery-label">部落文化</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+        <div class="gallery-item"><div class="gallery-icon">🐠</div><div class="gallery-label">海洋生態</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+        <div class="gallery-item"><div class="gallery-icon">🌺</div><div class="gallery-label">特有種記錄</div><div style="font-size:0.75rem;opacity:0.6">替換為實拍照片</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="cta">
+    <div class="container fade-in">
+      <h2>一起守護這片島嶼</h2>
+      <p>無論你是研究者、教育者、文化工作者，或單純關心蘭嶼的每一個人，都可以用你的方式參與這份保存工作。</p>
+      <a href="mailto:contact@example.com" class="btn-filled">聯絡我們</a>
+      <a href="#results" class="btn-outline">了解更多</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>璀璨蘭嶼 Pongso no Tao</h3>
+        <p>結合生物多樣性典藏與達悟族文化保存的生態保育專案。<br>合作單位：國立自然科學博物館文教基金會</p>
+      </div>
+      <div class="footer-col">
+        <h4>專案內容</h4>
+        <ul>
+          <li>田野調查</li>
+          <li>物種典藏</li>
+          <li>文化保存</li>
+          <li>數位展覽</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>聯絡資訊</h4>
+        <ul>
+          <li>電子信箱：[請填寫]</li>
+          <li>機構：[請填寫]</li>
+          <li>地址：[請填寫]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 璀璨蘭嶼 Pongso no Tao 專案團隊</span>
+      <span>與國立自然科學博物館文教基金會合作</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? '0 2px 12px rgba(0,0,0,0.08)' : 'none';
+    });
+  </script>
+</body>
+</html>
